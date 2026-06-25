@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Proceso de Creación - Producto Multimedia</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+
+
+      background:
+      radial-gradient(circle at top,#5f0a87 0%, #0a0620 30%, #02010c 70%);
+      color:white;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    .background-blur{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:
+      radial-gradient(circle at 20% 20%, rgba(255,0,255,.18), transparent 30%),
+      radial-gradient(circle at 80% 10%, rgba(140,0,255,.18), transparent 30%),
+      radial-gradient(circle at 50% 80%, rgba(0,110,255,.15), transparent 30%);
+      filter: blur(70px);
+    }
+
+    .container{
+      width:100%;
+      display:flex;
+      gap:30px;
+      padding:40px 30px;
+      position:relative;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+      width:270px;
+      background:rgba(20,20,40,.55);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:25px;
+      backdrop-filter:blur(20px);
+      padding:30px 20px;
+      height:fit-content;
+      position:sticky;
+      top:20px;
+      box-shadow:0 0 30px rgba(255,0,255,.08);
+    }
+
+    .logo{
+      font-size:3rem;
+      font-weight:800;
+      margin-bottom:30px;
+      text-align:center;
+      letter-spacing:-2px;
+    }
+
+    .logo span{
+      color:#ff66cc;
+    }
+
+    .nav{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .nav button{
+      width:100%;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      color:white;
+      padding:18px;
+      border-radius:16px;
+      text-align:left;
+      cursor:pointer;
+      transition:.3s;
+      font-size:1rem;
+    }
+
+    .nav button:hover{
+      background:linear-gradient(90deg,#ff4fd8,#8f5bff);
+      transform:translateX(5px);
+      box-shadow:0 0 20px rgba(255,0,200,.35);
+    }
+
+    /* SCROLLBAR Y2K */
+
+::-webkit-scrollbar{
+  width:12px;
+}
+
+::-webkit-scrollbar-track{
+
+  background:#12051f;
+
+  border-left:
+  1px solid rgba(255,255,255,.05);
+
+}
+
+::-webkit-scrollbar-thumb{
+
+  background:
+  linear-gradient(
+  180deg,
+  #ff71ce,
+  #b967ff,
+  #6ecbff
+  );
+
+  border-radius:20px;
+
+  border:
+  2px solid #12051f;
+
+  box-shadow:
+  0 0 10px rgba(255,113,206,.35);
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+  background:
+  linear-gradient(
+  180deg,
+  #ff8de1,
+  #c77dff,
+  #8be9fd
+  );
+
+  box-shadow:
+  0 0 15px rgba(255,113,206,.6);
+
+}
+
+/* FIREFOX */
+
+html{
+  scrollbar-width:medium;
+  scrollbar-color:#ff71ce #12051f;
+}
+
+
+    /* MAIN */
+
+    .main{
+      flex:1;
+    }
+
+    .hero{
+      text-align:center;
+      margin-bottom:35px;
+      position:relative;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      line-height:1;
+      font-weight:800;
+      text-transform:uppercase;
+      background:linear-gradient(90deg,#ff5fd7,#b276ff,#7ab6ff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero h2{
+      font-size:2rem;
+      margin-top:10px;
+      color:white;
+      font-weight:600;
+    }
+
+    .hero p{
+      margin-top:10px;
+      color:#d8d8d8;
+      font-weight:300;
+    }
+
+    /* ESTRELLA HERO */
+
+    .star-container{
+      position:absolute;
+      right:130px;
+      top:-10px;
+    }
+
+    .pixel-star{
+      width:90px;
+      animation:float 3s ease-in-out infinite;
+      filter:drop-shadow(0 0 15px #ff66ff);
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px) rotate(0deg);}
+      50%{transform:translateY(-12px) rotate(3deg);}
+      100%{transform:translateY(0px) rotate(0deg);}
+    }
+
+    .sparkle{
+      position:absolute;
+      width:6px;
+      height:6px;
+      background:white;
+      border-radius:50%;
+      animation:twinkle 2s infinite;
+    }
+
+    .sparkle:nth-child(2){
+      top:10px;
+      left:-10px;
+    }
+
+    .sparkle:nth-child(3){
+      bottom:5px;
+      right:-8px;
+      animation-delay:.7s;
+    }
+
+    @keyframes twinkle{
+      0%,100%{
+        opacity:.2;
+        transform:scale(.7);
+      }
+      50%{
+        opacity:1;
+        transform:scale(1.5);
+      }
+    }
+
+    /* NUEVA ESTRELLA Y2K */
+
+    .floating-star{
+      position:relative;
+      width:70px;
+      z-index:1;
+      opacity:.95;
+      image-rendering:pixelated;
+      pointer-events:none;
+      transition:transform .25s ease;
+      margin:0 auto;
+
+      animation:
+      floatStar 4s ease-in-out infinite,
+      glowStar 3s ease-in-out infinite;
+    }
+
+    .star-bottom{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:12px;
+      margin-top:40px;
+    }
+
+    @keyframes floatStar{
+
+      0%{
+        transform:translateY(0px) rotate(0deg);
+      }
+
+      50%{
+        transform:translateY(-12px) rotate(4deg);
+      }
+
+      100%{
+        transform:translateY(0px) rotate(0deg);
+      }
+
+    }
+
+    @keyframes glowStar{
+
+      0%,100%{
+        filter:drop-shadow(0 0 8px #ff79c6);
+      }
+
+      50%{
+        filter:drop-shadow(0 0 18px #ff79c6);
+      }
+
+    }
+
+    /* PDF SECTION */
+
+    .pdf-section{
+
+  background:
+  rgba(18,18,40,.55);
+
+  border:
+  1px solid rgba(255,255,255,.12);
+
+  border-radius:30px;
+
+  padding:26px;
+
+  margin-bottom:35px;
+
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+  0 0 40px rgba(111,0,255,.10),
+  inset 0 1px rgba(255,255,255,.08);
+
+  position:relative;
+
+  overflow:hidden;
+}
+
+/* BRILLO SUPERIOR */
+
+.pdf-section::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:1px;
+
+  background:
+  linear-gradient(
+  90deg,
+  transparent,
+  rgba(255,255,255,.8),
+  transparent
+  );
+
+  opacity:.5;
+}
+
+/* AURORA SUAVE */
+
+.pdf-section::after{
+
+  content:"";
+
+  position:absolute;
+
+  width:320px;
+  height:320px;
+
+  border-radius:50%;
+
+  background:
+  radial-gradient(
+  circle,
+  rgba(255,0,255,.12),
+  transparent 70%
+  );
+
+  top:-140px;
+  right:-100px;
+
+  pointer-events:none;
+}
+
+/* VISOR PDF */
+
+.pdf-viewer{
+
+  width:100%;
+  height:700px;
+
+  border:none;
+
+  border-radius:22px;
+
+  overflow:hidden;
+
+  background:#fff;
+
+  position:relative;
+
+  z-index:2;
+
+  border:
+  2px solid rgba(255,255,255,.08);
+
+  box-shadow:
+  0 0 25px rgba(255,255,255,.05);
+
+}
+
+/* ESQUINAS DECORATIVAS */
+
+.pdf-corner{
+
+  position:absolute;
+
+  width:26px;
+  height:26px;
+
+  border:2px solid #ff7ce5;
+
+  opacity:.7;
+
+  z-index:3;
+}
+
+.corner-top-left{
+  top:18px;
+  left:18px;
+
+  border-right:none;
+  border-bottom:none;
+}
+
+.corner-top-right{
+  top:18px;
+  right:18px;
+
+  border-left:none;
+  border-bottom:none;
+}
+
+.corner-bottom-left{
+  bottom:18px;
+  left:18px;
+
+  border-right:none;
+  border-top:none;
+}
+
+.corner-bottom-right{
+  bottom:18px;
+  right:18px;
+
+  border-left:none;
+  border-top:none;
+}
+
+/* BADGES Y2K */
+
+.badge{
+
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  background:
+  linear-gradient(
+  135deg,
+  rgba(255,126,182,.18),
+  rgba(185,103,255,.18)
+  );
+
+  border:
+  1px solid rgba(255,255,255,.14);
+
+  padding:12px 22px;
+
+  border-radius:18px;
+
+  font-size:.88rem;
+
+  font-weight:600;
+
+  margin-bottom:28px;
+
+  color:white;
+
+  backdrop-filter:blur(14px);
+
+  box-shadow:
+  0 0 20px rgba(255,126,182,.12),
+  inset 0 1px rgba(255,255,255,.08);
+
+  position:relative;
+
+  overflow:hidden;
+
+  width:fit-content;
+
+  letter-spacing:.5px;
+}
+
+/* BRILLO SUPERIOR */
+
+.badge::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:1px;
+
+  background:
+  linear-gradient(
+  90deg,
+  transparent,
+  rgba(255,255,255,.9),
+  transparent
+  );
+
+  opacity:.6;
+}
+
+/* MINI ESTRELLA */
+
+.badge::after{
+
+  content:"✦";
+
+  font-size:.9rem;
+
+  color:#ffd6f4;
+
+  text-shadow:
+  0 0 10px #ff79c6,
+  0 0 18px #ff79c6;
+
+  animation:badgeStar 2.5s ease-in-out infinite;
+}
+
+/* ANIMACIÓN SUAVE */
+
+@keyframes badgeStar{
+
+  0%{
+    transform:translateY(0px) scale(1);
+    opacity:.7;
+  }
+
+  50%{
+    transform:translateY(-2px) scale(1.15);
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(0px) scale(1);
+    opacity:.7;
+  }
+
+}
+
+/* TÍTULOS */
+
+.section-title{
+
+  font-size:2rem;
+
+  margin-bottom:24px;
+
+  font-weight:700;
+
+  color:white;
+}
+    /* RIGHT PANEL */
+
+    .concepts{
+      width:300px;
+      background:rgba(20,20,40,.55);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:25px;
+      backdrop-filter:blur(20px);
+      padding:30px;
+      height:fit-content;
+      position:sticky;
+      top:20px;
+      box-shadow:0 0 30px rgba(255,0,255,.08);
+    }
+
+    .concepts h3{
+      color:#ff75d8;
+      font-size:2rem;
+      margin-bottom:25px;
+    }
+
+    .concepts ul{
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .concepts li{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:1rem;
+      color:#ececec;
+    }
+
+    .concepts li::before{
+      content:"";
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:#ff63c7;
+      box-shadow:0 0 10px #ff63c7;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1300px){
+
+      .container{
+        flex-direction:column;
+      }
+
+      .sidebar,
+      .concepts{
+        width:100%;
+        position:relative;
+      }
+
+      .star-container{
+        right:0;
+      }
+
+      .floating-star{
+        width:55px;
+        margin-top:20px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="background-blur"></div>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+      <div class="logo">
+        DAHI<span>ANA</span>
+      </div>
+
+      <div class="nav">
+
+        <button onclick="scrollToSection('investigacion')">
+          Investigación
+        </button>
+
+        <button onclick="scrollToSection('brief')">
+          Brief
+        </button>
+
+        <button onclick="scrollToSection('concepto')">
+          Concepto Gráfico
+        </button>
+
+        <button onclick="scrollToSection('ideas')">
+          Idea
+        </button>
+
+        <button onclick="scrollToSection('sketch')">
+          Sketch
+        </button>
+
+        <button onclick="scrollToSection('wireframe')">
+          Wireframe
+        </button>
+
+        <button onclick="scrollToSection('mockup')">
+          Mockup
+        </button>
+        
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+      <section class="hero">
+
+        <h2>PROCESO DE CREACIÓN</h2>
+
+        <h1>PRODUCTO MULTIMEDIA</h1>
+
+        <p>Portafolio de Etapas y Desarrollo Técnico</p>
+
+      </section>
+
+      <!-- PDF SECTIONS -->
+
+      <section class="pdf-section" id="investigacion">
+
+        <div class="badge">FASE 1 · INVESTIGACIÓN</div>
+
+        <iframe class="pdf-viewer" src="InvestigacionP.pdf"></iframe>
+
+      </section>
+
+      <section class="pdf-section" id="brief">
+
+        <div class="badge">FASE 2 · BRIEF</div>
+
+        <iframe class="pdf-viewer" src="BriefP.pdf"></iframe>
+
+      </section>
+
+      <section class="pdf-section" id="concepto">
+
+        <div class="badge">FASE 3 · CONCEPTO GRÁFICO</div>
+
+        <iframe class="pdf-viewer" src="ConceptoP.pdf"></iframe>
+
+      </section>
+
+      <section class="pdf-section" id="ideas">
+
+        <div class="badge">FASE 4 · IDEAS</div>
+
+        <iframe class="pdf-viewer" src="IdeaP.pdf"></iframe>
+
+      </section>
+
+      <section class="pdf-section" id="sketch">
+
+        <div class="badge">FASE 6 · SKETCH</div>
+
+        <iframe class="pdf-viewer" src="SketchP.pdf"></iframe>
+
+      </section>
+
+      <section class="pdf-section" id="wireframe">
+
+        <div class="badge">FASE 7 · WIREFRAME</div>
+
+        <iframe class="pdf-viewer" src="WireframeP.pdf"></iframe>
+
+      </section>
+
+      <section class="pdf-section" id="mockup">
+
+        <div class="badge">FASE 8 · MOCKUP</div>
+
+        <iframe class="pdf-viewer" src="MockupP.png"></iframe>
+
+      </section>
+
+    </main>
+
+    <!-- RIGHT PANEL -->
+
+    <aside class="concepts">
+
+      <h3>CONCEPTOS<br>CLAVE</h3>
+
+      <ul>
+        <li>Exploración visual</li>
+        <li>Recolección de información</li>
+        <li>Planteamiento de idea</li>
+        <li>Concepto gráfico</li>
+        <li>Producto multimedia</li>
+        <li>Fase de pre-producción</li>
+        <li>Fase de producción</li>
+        <li>Fase de post-producción</li>
+        <li>Fase de prototipo</li>
+        <li>Proyecto terminado</li>
+      </ul>
+
+      <div class="star-bottom">
+        <svg class="floating-star" viewBox="0 0 100 100">
+          <rect x="40" y="0" width="20" height="20" fill="#ff7eb6"/>
+          <rect x="20" y="20" width="20" height="20" fill="#ff7eb6"/>
+          <rect x="40" y="20" width="20" height="20" fill="#ffffff"/>
+          <rect x="60" y="20" width="20" height="20" fill="#ff7eb6"/>
+          <rect x="0" y="40" width="20" height="20" fill="#ff7eb6"/>
+          <rect x="20" y="40" width="20" height="20" fill="#ffffff"/>
+          <rect x="40" y="40" width="20" height="20" fill="#ffffff"/>
+          <rect x="60" y="40" width="20" height="20" fill="#ffffff"/>
+          <rect x="80" y="40" width="20" height="20" fill="#ff7eb6"/>
+          <rect x="20" y="60" width="20" height="20" fill="#ff7eb6"/>
+          <rect x="40" y="60" width="20" height="20" fill="#ffffff"/>
+          <rect x="60" y="60" width="20" height="20" fill="#ff7eb6"/>
+          <rect x="40" y="80" width="20" height="20" fill="#ff7eb6"/>
+        </svg>
+
+        <div id="miniDinoContainer">
+          <button id="toggleDino">
+            GAME
+          </button>
+
+          <div id="miniDinoGame">
+
+            <div class="game-header">
+
+              <h3>DAHIANA WORLD</h3>
+
+              <button id="closeDino">
+                ✕
+              </button>
+
+            </div>
+
+            <p>
+              Salta con SPACE o ↑
+            </p>
+
+            <div id="jumpCounter">
+              0
+            </div>
+
+            <canvas
+              id="introCanvas"
+              width="260"
+              height="130">
+            </canvas>
+
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+  <!-- FOTO FLOTANTE INTERACTIVA -->
+<div class="profile-floating">
+  <img src="dahianab.png">
+</div>
+
+<style>
+/* FOTO FLOTANTE INTERACTIVA */
+.profile-floating {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(255,126,182,0.4);
+  box-shadow: 0 0 25px rgba(255,126,182,0.25);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  pointer-events: none; /* No interfiere con botones */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-floating img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Efecto de hover */
+.profile-floating:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 35px rgba(255,126,182,0.4), 0 0 15px rgba(255,255,255,0.2);
+}
+</style>
+
+<script>
+const profile = document.querySelector('.profile-floating');
+
+let mouseX = window.innerWidth - 100; // posición inicial derecha
+let mouseY = 40;
+let posX = mouseX;
+let posY = mouseY;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX + 20; // desplazamiento hacia derecha
+  mouseY = e.clientY - 20; // desplazamiento hacia arriba
+});
+
+function animateProfile() {
+  // Interpolación suave
+  posX += (mouseX - posX) * 0.08;
+  posY += (mouseY - posY) * 0.08;
+
+  profile.style.left = `${posX}px`;
+  profile.style.top = `${posY}px`;
+
+  requestAnimationFrame(animateProfile);
+}
+
+animateProfile();
+</script>
+
+  <script>
+
+    function scrollToSection(id){
+
+      const section = document.getElementById(id);
+
+      section.scrollIntoView({
+        behavior:'smooth',
+        block:'start'
+      });
+
+    }
+
+
+  </script>
+  <!-- MINI GAME FLOATING -->
+
+<style>
+
+#miniDinoContainer{
+
+  position:relative;
+
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:12px;
+
+  width:auto;
+  z-index:10;
+
+  font-family:'Poppins',sans-serif;
+
+  transition:.35s ease;
+}
+
+/* BOTÓN MINI */
+
+#toggleDino{
+
+  width:68px;
+  height:68px;
+
+  border:none;
+
+  border-radius:22px;
+
+  cursor:pointer;
+
+  color:white;
+
+  font-size:.7rem;
+  font-weight:700;
+
+  background:
+  linear-gradient(
+    135deg,
+    rgba(255,113,206,.72),
+    rgba(185,103,255,.72),
+    rgba(110,203,255,.72)
+  );
+
+  backdrop-filter:blur(18px);
+
+  box-shadow:
+  0 0 25px rgba(185,103,255,.14);
+
+  transition:.3s;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  line-height:1.1;
+}
+
+#toggleDino:hover{
+
+  transform:scale(1.08);
+
+  box-shadow:
+  0 0 35px rgba(255,113,206,.2);
+}
+
+/* PANEL */
+
+#miniDinoGame{
+
+  position:absolute;
+
+  right:0;
+  bottom:calc(100% + 12px);
+
+  width:300px;
+
+  padding:18px;
+
+  border-radius:28px;
+
+  background:
+  linear-gradient(
+    180deg,
+    rgba(20,20,45,1),
+    rgba(15,15,35,1)
+  );
+
+  box-shadow:
+  0 0 40px rgba(255,0,255,.08);
+
+  display:none;
+
+  overflow:hidden;
+}
+
+/* HEADER */
+
+.game-header{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-bottom:10px;
+}
+
+.game-header h3{
+
+  font-size:1rem;
+
+  background:
+  linear-gradient(
+    90deg,
+    #ff71ce,
+    #b967ff,
+    #6ecbff
+  );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* CLOSE */
+
+#closeDino{
+
+  width:28px;
+  height:28px;
+
+  border:none;
+
+  border-radius:10px;
+
+  cursor:pointer;
+
+  color:white;
+
+  background:
+  rgba(255,255,255,.08);
+
+  transition:.25s;
+}
+
+#closeDino:hover{
+
+  transform:rotate(90deg);
+
+  background:
+  rgba(255,255,255,.14);
+}
+
+/* TEXT */
+
+#miniDinoGame p{
+
+  color:#d9d9d9;
+
+  font-size:.78rem;
+
+  margin-bottom:12px;
+}
+
+/* COUNTER */
+
+#jumpCounter{
+
+  width:85px;
+  height:35px;
+
+  margin-bottom:14px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:12px;
+
+  background:
+  rgba(255,255,255,.06);
+
+  color:white;
+
+  font-size:.9rem;
+}
+
+/* CANVAS */
+
+#introCanvas{
+
+  width:100%;
+
+  border-radius:18px;
+
+  background:
+  rgba(255,255,255,.03);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+  #miniDinoContainer{
+
+    margin-left:0;
+  }
+
+  #miniDinoGame{
+
+    width:260px;
+  }
+
+}
+
+</style>
+
+<script>
+
+const toggleBtn =
+document.getElementById("toggleDino");
+
+const gameBox =
+document.getElementById("miniDinoGame");
+
+const closeBtn =
+document.getElementById("closeDino");
+
+/* OPEN */
+
+toggleBtn.addEventListener("click",()=>{
+
+  gameBox.style.display =
+  gameBox.style.display === "block"
+  ? "none"
+  : "block";
+
+});
+
+/* CLOSE */
+
+closeBtn.addEventListener("click",()=>{
+
+  gameBox.style.display = "none";
+
+});
+
+/* =========================
+   CANVAS
+========================= */
+
+const canvasIntro =
+document.getElementById("introCanvas");
+
+const ctxIntro =
+canvasIntro.getContext("2d");
+
+const jumpCounter =
+document.getElementById("jumpCounter");
+
+/* =========================
+   DINO
+========================= */
+
+const dino = {
+
+  x:28,
+  y:82,
+
+  w:20,
+  h:20,
+
+  vy:0,
+
+  jumping:false
+
+};
+
+const gravity = 0.7;
+
+let jumps = 0;
+
+let obstacles = [];
+
+let speed = 4;
+
+/* =========================
+   OBSTÁCULOS
+========================= */
+
+function createObstacle(){
+
+  obstacles.push({
+
+    x:canvasIntro.width,
+
+    y:87,
+
+    w:12,
+
+    h:20
+
+  });
+
+}
+
+setInterval(()=>{
+
+  createObstacle();
+
+},1600);
+
+/* =========================
+   DIBUJAR DINO
+========================= */
+
+function drawDino(){
+
+  ctxIntro.fillStyle = "#ff71ce";
+
+  ctxIntro.fillRect(
+    dino.x,
+    dino.y,
+    dino.w,
+    dino.h
+  );
+
+  ctxIntro.fillStyle = "#fff";
+
+  ctxIntro.fillRect(
+    dino.x + 12,
+    dino.y + 4,
+    3,
+    3
+  );
+
+}
+
+/* =========================
+   LOOP
+========================= */
+
+function animate(){
+
+  ctxIntro.clearRect(
+    0,
+    0,
+    canvasIntro.width,
+    canvasIntro.height
+  );
+
+  /* FLOOR */
+
+  ctxIntro.strokeStyle = "#b967ff";
+
+  ctxIntro.lineWidth = 3;
+
+  ctxIntro.beginPath();
+
+  ctxIntro.moveTo(0,107);
+
+  ctxIntro.lineTo(canvasIntro.width,107);
+
+  ctxIntro.stroke();
+
+  /* DINO */
+
+  dino.vy += gravity;
+
+  dino.y += dino.vy;
+
+  if(dino.y >= 82){
+
+    dino.y = 82;
+
+    dino.vy = 0;
+
+    dino.jumping = false;
+
+  }
+
+  drawDino();
+
+  /* OBSTACLES */
+
+  obstacles.forEach((obs,index)=>{
+
+    obs.x -= speed;
+
+    ctxIntro.fillStyle = "#6ecbff";
+
+    ctxIntro.fillRect(
+      obs.x,
+      obs.y,
+      obs.w,
+      obs.h
+    );
+
+    /* COLLISION */
+
+    if(
+
+      dino.x < obs.x + obs.w &&
+      dino.x + dino.w > obs.x &&
+      dino.y < obs.y + obs.h &&
+      dino.y + dino.h > obs.y
+
+    ){
+
+      jumps = 0;
+
+      jumpCounter.innerHTML = jumps;
+
+      obstacles = [];
+
+    }
+
+    /* SCORE */
+
+    if(obs.x + obs.w < dino.x && !obs.passed){
+
+      obs.passed = true;
+
+      jumps++;
+
+      jumpCounter.innerHTML = jumps;
+
+    }
+
+  });
+
+  requestAnimationFrame(animate);
+
+}
+
+/* =========================
+   CONTROLS
+========================= */
+
+document.addEventListener("keydown", function(e){
+
+  if(
+    e.code === "Space" ||
+    e.code === "ArrowUp"
+  ){
+
+    if(gameBox.style.display !== "block")
+      return;
+
+    e.preventDefault();
+
+    if(!dino.jumping){
+
+      dino.vy = -10;
+
+      dino.jumping = true;
+
+    }
+
+  }
+
+},{ passive:false });
+
+animate();
+
+</script>
+  
+  
+</div>
+
+  
+</body>
+</html>
